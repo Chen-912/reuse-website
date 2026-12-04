@@ -1,127 +1,213 @@
 
-let products = [
-  {
-    name: "The Little Prince",
-    category: "Books",
-    price: 0,
-    description: "A classic story book",
-    emoji: "📚"
-  },
-  {
-    name: "Canvas Tote Bag",
-    category: "Fashion",
-    price: 180,
-    description: "Reusable everyday bag",
-    emoji: "👜"
-  },
-  {
-    name: "Wireless Headphones",
-    category: "Electronics",
-    price: 450,
-    description: "Good condition",
-    emoji: "🎧"
-  },
-  {
-    name: "Plant Pot",
-    category: "Lifestyle",
-    price: 0,
-    description: "Ceramic plant pot",
-    emoji: "🪴"
-  }
-];
+// Demo user accounts
+let users = JSON.parse(
+    localStorage.getItem("reuse-users") || "[]"
+);
 
-let currentCategory = "All";
+// Current login user
+let currentUser = JSON.parse(
+    localStorage.getItem("reuse-current-user") || "null"
+);
 
-function renderProducts() {
-  const list = document.getElementById("product-list");
-  const keyword = document.getElementById("search")
-    .value.toLowerCase();
+let authMode = "register";
 
-  const filtered = products.filter(product => {
-    const matchCategory =
-      currentCategory === "All" ||
-      product.category === currentCategory;
-
-    const matchKeyword =
-      product.name.toLowerCase().includes(keyword);
-
-    return matchCategory && matchKeyword;
-  });
-
-  list.innerHTML = "";
-
-  filtered.forEach((product, index) => {
-    const card = document.createElement("div");
-    card.className = "product-card";
-
-    const emoji = document.createElement("div");
-    emoji.className = "emoji";
-    emoji.textContent = product.emoji;
-
-    const title = document.createElement("h3");
-    title.textContent = product.name;
-
-    const category = document.createElement("p");
-    category.textContent = product.category;
-
-    const description = document.createElement("p");
-    description.textContent = product.description;
-
-    const price = document.createElement("p");
-    price.textContent = product.price > 0
-      ? "NT$ " + product.price
-      : "Exchange";
-
-    const action = document.createElement("button");
-    action.textContent = product.price > 0
-      ? "Buy / Exchange"
-      : "Request Exchange";
-
-    action.addEventListener("click", () => {
-      alert("You selected: " + product.name);
-    });
-
-    card.append(emoji, title, category,
-      description, price, action);
-
-    list.appendChild(card);
-  });
+// Open login window
+function openAuth() {
+    document.getElementById("auth-dialog").showModal();
 }
 
-function filterCategory(category) {
-  currentCategory = category;
-  renderProducts();
+// Close login window
+function closeAuth() {
+    document.getElementById("auth-dialog").close();
 }
 
-function showForm() {
-  document.getElementById("item-dialog").showModal();
+// Switch Login / Register
+function setAuthMode(mode) {
+    authMode = mode;
+
+    document.getElementById("auth-title").textContent =
+        mode === "register" ? "Register" : "Login";
+
+    document.getElementById("auth-name").hidden =
+        mode === "login";
+
+    document.getElementById("auth-name").required =
+        mode === "register";
+
+    document.getElementById("auth-message").textContent = "";
 }
 
-function closeForm() {
-  document.getElementById("item-dialog").close();
-}
+// Register and Login
+document.getElementById("auth-form")
+.addEventListener("submit", function(event) {
 
-document.getElementById("item-form")
-  .addEventListener("submit", function(event) {
     event.preventDefault();
 
-    const data = new FormData(this);
+    const name =
+        document.getElementById("auth-name").value.trim();
 
-    const newProduct = {
-      name: data.get("name"),
-      category: data.get("category"),
-      price: Number(data.get("price")) || 0,
-      description: data.get("description") || "Pre-loved item",
-      emoji: "📦"
+    const email =
+        document.getElementById("auth-email").value.trim();
+
+    const password =
+        document.getElementById("auth-password").value;
+
+    if (authMode === "register") {
+
+        if (!name) {
+            alert("Please enter your name.");
+            return;
+        }
+
+        if (users.some(user => user.email === email)) {
+            alert("This email is already registered.");
+            return;
+        }
+
+        users.push({
+            name: name,
+            email: email,
+            password: password
+        });
+
+        localStorage.setItem(
+            "reuse-users",
+            JSON.stringify(users)
+        );
+
+        loginUser({ name, email });
+
+    } else {
+
+        const user = users.find(user =>
+            user.email === email &&
+            user.password === password
+        );
+
+        if (!user) {
+            alert("Incorrect email or password.");
+            return;
+        }
+
+        loginUser(user);
+    }
+});
+
+// Login successfully
+function loginUser(user) {
+
+    currentUser = {
+        name: user.name,
+        email: user.email
     };
 
-    products.push(newProduct);
+    localStorage.setItem(
+        "reuse-current-user",
+        JSON.stringify(currentUser)
+    );
 
-    this.reset();
-    closeForm();
-    renderProducts();
+    updateAccount();
 
-    alert("Your item has been added!");
-  });
+    closeAuth();
 
-renderProducts();
+    alert("Welcome, " + user.name + "!");
+}
+
+// Update account display
+function updateAccount() {
+
+    document.getElementById("welcome-user").textContent =
+        currentUser ? "Hello, " + currentUser.name : "";
+
+    document.getElementById("account-button").hidden =
+        !!currentUser;
+
+    document.getElementById("logout-button").hidden =
+        !currentUser;
+}
+
+// Logout
+function logout() {
+
+    currentUser = null;
+
+    localStorage.removeItem("reuse-current-user");
+
+    updateAccount();
+
+    alert("You have logged out.");
+}
+
+// Product search by name and category
+function searchProducts() {
+
+    const keyword =
+        document.getElementById("search-input")
+        .value.toLowerCase();
+
+    const type =
+        document.getElementById("type-filter").value;
+
+    const deal =
+        document.getElementById("deal-filter").value;
+
+    const filteredProducts = products.filter(product => {
+
+        const matchName =
+            product.name.toLowerCase().includes(keyword);
+
+        const matchType =
+            type === "All" || product.category === type;
+
+        const matchDeal =
+            deal === "All" || product.deal === deal;
+
+        return matchName && matchType && matchDeal;
+    });
+
+    displayProducts(filteredProducts);
+}
+
+// Display products
+function displayProducts(items) {
+
+    const list = document.getElementById("product-list");
+
+    list.innerHTML = "";
+
+    items.forEach(product => {
+
+        const card = document.createElement("div");
+
+        card.className = "product-card";
+
+        card.innerHTML = `
+            <div class="emoji">${product.emoji}</div>
+            <h3></h3>
+            <p></p>
+            <p></p>
+        `;
+
+        card.querySelector("h3").textContent = product.name;
+        card.querySelectorAll("p")[0].textContent =
+            product.category;
+        card.querySelectorAll("p")[1].textContent =
+            product.description;
+
+        list.appendChild(card);
+    });
+}
+
+// Search events
+document.getElementById("search-input")
+.addEventListener("input", searchProducts);
+
+document.getElementById("type-filter")
+.addEventListener("change", searchProducts);
+
+document.getElementById("deal-filter")
+.addEventListener("change", searchProducts);
+
+// Initial page
+updateAccount();
+searchProducts();
