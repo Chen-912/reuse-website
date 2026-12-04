@@ -1,139 +1,415 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>RE:USE - Give Things a Second Life</title>
-  <link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>RE:USE - Give Things a Second Life</title>
+
+    <link rel="stylesheet" href="style.css">
 </head>
-  <dialog id="auth-dialog">
-    <form id="auth-form">
-        <h2 id="auth-title">Register</h2>
 
-        <label>Name</label>
-        <input id="auth-name" placeholder="Your Name">
-
-        <label>Email</label>
-        <input id="auth-email" type="email"
-               placeholder="Your Email" required>
-
-        <label>Password</label>
-        <input id="auth-password" type="password"
-               placeholder="Your Password" required>
-
-        <button type="submit">Submit</button>
-
-        <button type="button" onclick="setAuthMode('login')">
-            Login
-        </button>
-
-        <button type="button" onclick="setAuthMode('register')">
-            Register
-        </button>
-
-        <button type="button" onclick="closeAuth()">
-            Close
-        </button>
-
-        <p id="auth-message"></p>
-    </form>
-</dialog>
 <body>
-  <header>
-    <div class="account-area">
-    <span id="welcome-user"></span>
-    <button id="account-button" onclick="openAuth()">
-        Login / Register
-    </button>
-    <button id="logout-button" onclick="logout()" hidden>
-        Logout
-    </button>
-</div>
-    <h2>RE:<span>USE</span></h2>
-    <nav>
-      <a href="#home">Home</a>
-      <a href="#products">Explore</a>
-      <a href="#about">About</a>
-    </nav>
-    <button onclick="showForm()">+ List an Item</button>
-  </header>
 
-  <section class="hero" id="home">
-    <h1>Give Things a <span>Second Life.</span></h1>
-    <p>Swap what you don't need. Find what you do.</p>
-    <a href="#products" class="btn">Explore Items</a>
-  </section>
+    <!-- Navigation Bar -->
+    <header>
 
-  <section class="products" id="products">
-    <h2>Explore Products</h2>
-    <input id="search" type="text"
-      placeholder="Search products..." oninput="renderProducts()">
+        <a href="#home" class="logo">
+            RE:<span>USE</span>
+        </a>
 
-    <div class="categories">
-      <button onclick="filterCategory('All')">All</button>
-      <button onclick="filterCategory('Books')">Books</button>
-      <button onclick="filterCategory('Fashion')">Fashion</button>
-      <button onclick="filterCategory('Electronics')">Electronics</button>
-      <button onclick="filterCategory('Lifestyle')">Lifestyle</button>
-    </div>
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#products">Explore</a>
+            <a href="#about">About</a>
+        </nav>
 
-    <div class="product-grid" id="product-list"></div>
-  </section>
+        <div class="account-area">
 
-  <section class="about" id="about">
-    <h2>Why RE:USE?</h2>
-    <p>
-      RE:USE is a second-hand marketplace that encourages
-      people to exchange and reuse their belongings.
-      We believe every item deserves a second chance.
-    </p>
-    <h3>Reduce Waste. Reuse More. Live Better.</h3>
-  </section>
-<div class="search-tools">
+            <span id="welcome-user"></span>
 
-    <input
-        id="search-input"
-        type="text"
-        placeholder="Search products..."
-    >
+            <button
+                id="account-button"
+                onclick="openAuth()">
+                Login / Register
+            </button>
 
-    <select id="type-filter">
-        <option value="All">All Types</option>
-        <option value="Books">Books</option>
-        <option value="Fashion">Fashion</option>
-        <option value="Electronics">Electronics</option>
-        <option value="Lifestyle">Lifestyle</option>
-    </select>
+            <button
+                id="logout-button"
+                onclick="logout()"
+                hidden>
+                Logout
+            </button>
 
-    <select id="deal-filter">
-        <option value="All">All Transactions</option>
-        <option value="Exchange">Exchange</option>
-        <option value="Sale">For Sale</option>
-    </select>
+            <button onclick="openListing()">
+                + List an Item
+            </button>
 
-</div>
-  <footer>
-    <p>© 2026 RE:USE | Give Things a Second Life.</p>
-  </footer>
+        </div>
 
-  <dialog id="item-dialog">
-    <form id="item-form">
-      <h2>List Your Item</h2>
-      <input name="name" placeholder="Product name" required>
-      <select name="category">
-        <option>Books</option>
-        <option>Fashion</option>
-        <option>Electronics</option>
-        <option>Lifestyle</option>
-      </select>
-      <input name="price" type="number" min="0"
-        placeholder="Price (leave blank for exchange)">
-      <input name="description" placeholder="Description">
-      <button type="submit">Publish</button>
-      <button type="button" onclick="closeForm()">Cancel</button>
-    </form>
-  </dialog>
+    </header>
 
-  <script src="script.js"></script>
+
+    <!-- Home Section -->
+    <section class="hero" id="home">
+
+        <p class="eyebrow">
+            A COMMUNITY FOR SECOND CHANCES
+        </p>
+
+        <h1>
+            Give Things a
+            <span>Second Life.</span>
+        </h1>
+
+        <p>
+            Swap what you don't need.
+            Find what you do.
+        </p>
+
+        <a href="#products" class="button">
+            Explore Items
+        </a>
+
+    </section>
+
+
+    <!-- Product Search Section -->
+    <section class="products" id="products">
+
+        <h2>Find Your Next Something</h2>
+
+        <p>
+            Discover second-hand products
+            and exchange items with others.
+        </p>
+
+
+        <!-- Search by Name -->
+        <div class="search-tools">
+
+            <input
+                type="search"
+                id="search-input"
+                placeholder="Search product name or keyword..."
+            >
+
+
+            <!-- Search by Category -->
+            <select id="type-filter">
+
+                <option value="All">
+                    All Types
+                </option>
+
+                <option value="Books">
+                    Books
+                </option>
+
+                <option value="Fashion">
+                    Fashion
+                </option>
+
+                <option value="Electronics">
+                    Electronics
+                </option>
+
+                <option value="Lifestyle">
+                    Lifestyle
+                </option>
+
+            </select>
+
+
+            <!-- Exchange or Sale -->
+            <select id="deal-filter">
+
+                <option value="All">
+                    All Transactions
+                </option>
+
+                <option value="Exchange">
+                    Exchange
+                </option>
+
+                <option value="Sale">
+                    For Sale
+                </option>
+
+            </select>
+
+        </div>
+
+
+        <!-- Product Display -->
+        <div
+            class="product-grid"
+            id="product-list">
+        </div>
+
+        <p id="no-results" hidden>
+            No products found.
+            Please try another search.
+        </p>
+
+    </section>
+
+
+    <!-- About Section -->
+    <section class="about" id="about">
+
+        <h2>Why RE:USE?</h2>
+
+        <p>
+            RE:USE is a second-hand marketplace
+            that encourages people to exchange
+            and reuse their belongings.
+
+            We believe every item deserves
+            a second chance.
+        </p>
+
+        <h3>
+            Reduce Waste.
+            Reuse More.
+            Live Better.
+        </h3>
+
+    </section>
+
+
+    <!-- Footer -->
+    <footer>
+
+        <h3>RE:USE</h3>
+
+        <p>
+            Give Things a Second Life.
+        </p>
+
+        <p>
+            © 2026 RE:USE. All Rights Reserved.
+        </p>
+
+    </footer>
+
+
+    <!-- Login / Register Dialog -->
+    <dialog id="auth-dialog">
+
+        <form id="auth-form">
+
+            <button
+                type="button"
+                class="dialog-close"
+                onclick="closeDialog('auth-dialog')">
+                ×
+            </button>
+
+            <h2 id="auth-title">
+                Create an Account
+            </h2>
+
+
+            <!-- Register / Login Tabs -->
+            <div class="tabs">
+
+                <button
+                    type="button"
+                    id="register-tab"
+                    class="tab active"
+                    onclick="setAuthMode('register')">
+                    Register
+                </button>
+
+                <button
+                    type="button"
+                    id="login-tab"
+                    class="tab"
+                    onclick="setAuthMode('login')">
+                    Login
+                </button>
+
+            </div>
+
+
+            <!-- Name -->
+            <label id="name-label">
+                Name
+
+                <input
+                    id="auth-name"
+                    name="name"
+                    type="text"
+                    placeholder="Enter your name"
+                    autocomplete="name"
+                >
+            </label>
+
+
+            <!-- Email -->
+            <label>
+                Email
+
+                <input
+                    id="auth-email"
+                    name="email"
+                    type="email"
+                    placeholder="Enter your email"
+                    required
+                    autocomplete="email"
+                >
+            </label>
+
+
+            <!-- Password -->
+            <label>
+                Password
+
+                <input
+                    id="auth-password"
+                    name="password"
+                    type="password"
+                    placeholder="Enter your password"
+                    minlength="6"
+                    required
+                    autocomplete="current-password"
+                >
+            </label>
+
+
+            <button
+                type="submit"
+                class="button full"
+                id="auth-submit">
+                Create Account
+            </button>
+
+            <p id="auth-message"></p>
+
+            <p class="note">
+                Demo version for project presentation.
+            </p>
+
+        </form>
+
+    </dialog>
+
+
+    <!-- Add New Product Dialog -->
+    <dialog id="listing-dialog">
+
+        <form id="listing-form">
+
+            <button
+                type="button"
+                class="dialog-close"
+                onclick="closeDialog('listing-dialog')">
+                ×
+            </button>
+
+            <h2>List Your Item</h2>
+
+
+            <!-- Product Name -->
+            <label>
+                Product Name
+
+                <input
+                    name="name"
+                    type="text"
+                    placeholder="Enter product name"
+                    required
+                    maxlength="60"
+                >
+            </label>
+
+
+            <!-- Product Category -->
+            <label>
+                Category
+
+                <select name="category">
+
+                    <option value="Books">
+                        Books
+                    </option>
+
+                    <option value="Fashion">
+                        Fashion
+                    </option>
+
+                    <option value="Electronics">
+                        Electronics
+                    </option>
+
+                    <option value="Lifestyle">
+                        Lifestyle
+                    </option>
+
+                </select>
+
+            </label>
+
+
+            <!-- Transaction Type -->
+            <label>
+                Transaction Type
+
+                <select name="deal">
+
+                    <option value="Exchange">
+                        Exchange
+                    </option>
+
+                    <option value="Sale">
+                        For Sale
+                    </option>
+
+                </select>
+
+            </label>
+
+
+            <!-- Price -->
+            <label>
+                Price (NT$)
+
+                <input
+                    name="price"
+                    type="number"
+                    min="0"
+                    placeholder="Enter price"
+                >
+            </label>
+
+
+            <!-- Description -->
+            <label>
+                Description
+
+                <input
+                    name="description"
+                    type="text"
+                    placeholder="Describe your product"
+                >
+            </label>
+
+
+            <button
+                type="submit"
+                class="button full">
+                Publish Item
+            </button>
+
+        </form>
+
+    </dialog>
+
+
+    <!-- JavaScript -->
+    <script src="script.js"></script>
+
 </body>
 </html>
