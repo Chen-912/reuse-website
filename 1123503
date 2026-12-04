@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RE:USE - Give Things a Second Life</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h2>RE:<span>USE</span></h2>
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#products">Explore</a>
+      <a href="#about">About</a>
+    </nav>
+    <button onclick="showForm()">+ List an Item</button>
+  </header>
+
+  <section class="hero" id="home">
+    <h1>Give Things a <span>Second Life.</span></h1>
+    <p>Swap what you don't need. Find what you do.</p>
+    <a href="#products" class="btn">Explore Items</a>
+  </section>
+
+  <section class="products" id="products">
+    <h2>Explore Products</h2>
+    <input id="search" type="text"
+      placeholder="Search products..." oninput="renderProducts()">
+
+    <div class="categories">
+      <button onclick="filterCategory('All')">All</button>
+      <button onclick="filterCategory('Books')">Books</button>
+      <button onclick="filterCategory('Fashion')">Fashion</button>
+      <button onclick="filterCategory('Electronics')">Electronics</button>
+      <button onclick="filterCategory('Lifestyle')">Lifestyle</button>
+    </div>
+
+    <div class="product-grid" id="product-list"></div>
+  </section>
+
+  <section class="about" id="about">
+    <h2>Why RE:USE?</h2>
+    <p>
+      RE:USE is a second-hand marketplace that encourages
+      people to exchange and reuse their belongings.
+      We believe every item deserves a second chance.
+    </p>
+    <h3>Reduce Waste. Reuse More. Live Better.</h3>
+  </section>
+
+  <footer>
+    <p>© 2026 RE:USE | Give Things a Second Life.</p>
+  </footer>
+
+  <dialog id="item-dialog">
+    <form id="item-form">
+      <h2>List Your Item</h2>
+      <input name="name" placeholder="Product name" required>
+      <select name="category">
+        <option>Books</option>
+        <option>Fashion</option>
+        <option>Electronics</option>
+        <option>Lifestyle</option>
+      </select>
+      <input name="price" type="number" min="0"
+        placeholder="Price (leave blank for exchange)">
+      <input name="description" placeholder="Description">
+      <button type="submit">Publish</button>
+      <button type="button" onclick="closeForm()">Cancel</button>
+    </form>
+  </dialog>
+
+  <script src="script.js"></script>
+</body>
+</html>
