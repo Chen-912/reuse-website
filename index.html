@@ -6,6 +6,38 @@
   <title>RE:USE - Give Things a Second Life</title>
   <link rel="stylesheet" href="style.css">
 </head>
+  <dialog id="auth-dialog">
+    <form id="auth-form">
+        <h2 id="auth-title">Register</h2>
+
+        <label>Name</label>
+        <input id="auth-name" placeholder="Your Name">
+
+        <label>Email</label>
+        <input id="auth-email" type="email"
+               placeholder="Your Email" required>
+
+        <label>Password</label>
+        <input id="auth-password" type="password"
+               placeholder="Your Password" required>
+
+        <button type="submit">Submit</button>
+
+        <button type="button" onclick="setAuthMode('login')">
+            Login
+        </button>
+
+        <button type="button" onclick="setAuthMode('register')">
+            Register
+        </button>
+
+        <button type="button" onclick="closeAuth()">
+            Close
+        </button>
+
+        <p id="auth-message"></p>
+    </form>
+</dialog>
 <body>
   <header>
     <div class="account-area">
@@ -57,7 +89,29 @@
     </p>
     <h3>Reduce Waste. Reuse More. Live Better.</h3>
   </section>
+<div class="search-tools">
 
+    <input
+        id="search-input"
+        type="text"
+        placeholder="Search products..."
+    >
+
+    <select id="type-filter">
+        <option value="All">All Types</option>
+        <option value="Books">Books</option>
+        <option value="Fashion">Fashion</option>
+        <option value="Electronics">Electronics</option>
+        <option value="Lifestyle">Lifestyle</option>
+    </select>
+
+    <select id="deal-filter">
+        <option value="All">All Transactions</option>
+        <option value="Exchange">Exchange</option>
+        <option value="Sale">For Sale</option>
+    </select>
+
+</div>
   <footer>
     <p>© 2026 RE:USE | Give Things a Second Life.</p>
   </footer>
